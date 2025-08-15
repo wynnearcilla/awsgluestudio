@@ -5,6 +5,27 @@ AWSTemplateFormatVersion: '2010-09-09'
 # Parameters substituted in the Resources section
 # These parameters are names of the resources created in the Data Catalog
 
+MyGlueTable:
+  Type: AWS::Glue::Table
+  Properties:
+    CatalogId: !Ref AWS::AccountId
+    DatabaseName: my_db
+    TableInput:
+      Name: my_table
+      TableType: EXTERNAL_TABLE
+      StorageDescriptor:
+        Columns:
+          - Name: id
+            Type: string
+          - Name: value
+            Type: int
+        Location: s3://my-bucket/data/
+        InputFormat: org.apache.hadoop.mapred.TextInputFormat
+        OutputFormat: org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat
+        SerdeInfo:
+          SerializationLibrary: org.openx.data.jsonserde.JsonSerDe
+
+
 # Resources to create metadata in the Data Catalog
 Resources:
 ###
